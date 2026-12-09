@@ -24,11 +24,11 @@
 		]
 	},
 	"depends": {
-		"cobblemon": "*",
+		"cobblemon": ">=1.7.3",
 		"fabricloader": ">=0.16.0",
 		"minecraft": "~1.21.1",
 		"java": ">=21",
 		"fabric-api": "*",
-		"fabric-language-kotlin": "*"
+		"fabric-language-kotlin": ">=1.14.2+kotlin.2.4.21"
 	}
 }

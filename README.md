@@ -5,7 +5,7 @@ Every hour (configurable) a queue opens in chat, players click **[JOIN]**, and a
 bracket plays out by itself across as many arenas as you set up. The winners get rewards from a
 weighted loot pool.
 
-> **Status: beta.** Built and tested on Minecraft 1.21.1, Fabric and Cobblemon 1.7.3 only.
+> **Status: beta.** Built and tested on Minecraft 1.21.1 and Fabric, with Cobblemon 1.7.3 and 1.8.4 (COBBLEVERSE 1.8.x).
 > Players do **not** need to install anything.
 
 ## Features
@@ -27,7 +27,7 @@ weighted loot pool.
 - Minecraft 1.21.1
 - Fabric Loader and Fabric API
 - [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin)
-- [Cobblemon](https://cobblemon.com) 1.7.3
+- [Cobblemon](https://cobblemon.com) 1.7.3 or newer (tested up to 1.8.4)
 
 ## Installation
 
@@ -187,7 +187,7 @@ Disconnecting, fleeing or using `/colosseum leave` during a fight counts as a lo
 
 ## Known limitations
 
-- Only tested on Minecraft 1.21.1 with Cobblemon 1.7.3 on Fabric. Cobblemon's API changes between versions, so other versions may need changes.
+- Tested on Minecraft 1.21.1 on Fabric with Cobblemon 1.7.3 and 1.8.4. Cobblemon's API changes between versions, so other versions may need changes.
 - Fights are 1v1 singles. There is no spectator mode yet.
 - Fights use the players' real parties, so Pokémon take damage during the event (they are healed before every fight and when a player leaves). Whether battles grant experience or EVs is up to Cobblemon's own rules.
 
