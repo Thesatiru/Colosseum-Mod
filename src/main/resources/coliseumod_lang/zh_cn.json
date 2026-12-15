@@ -94,6 +94,10 @@
   "reward.status_missing": "未配置（不参与抽奖）",
   "reward.rolls": "抽奖次数：冠军 {c}，第 2 名 {v}，第 3 名 {t}，参与奖 {p}",
   "reward.renormalize": "只要有奖励未配置，其他奖励的概率就会按比例提高。",
+  "reward.list_line_by_place": "{i}. {name} [{status}]：{chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "不会掉落（没有设置抽奖次数的名次）",
+  "reward.warn_no_reward_for": "[斗技场] 警告：{label} 有抽奖次数，但没有任何奖励可以抽到。请检查 colosseum_loot.json 中的 \"placements\"。",
 
   "cmd.joined": "你已加入斗技场队列！使用 /colosseum leave 退出。",
   "cmd.not_in": "你不在队列或斗技场中。",

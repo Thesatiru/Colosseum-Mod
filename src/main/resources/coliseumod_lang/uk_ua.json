@@ -94,6 +94,10 @@
   "reward.status_missing": "НЕ НАЛАШТОВАНО (виключено з розіграшу)",
   "reward.rolls": "Розіграші: чемпіон {c}, 2-ге {v}, 3-тє {t}, участь {p}",
   "reward.renormalize": "Поки якусь нагороду не налаштовано, шанси інших пропорційно зростають.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "ніколи (немає місць із розіграшами)",
+  "reward.warn_no_reward_for": "[Колізей] Увага: для позиції «{label}» є розіграші, але жодна нагорода не може випасти. Перевір \"placements\" у colosseum_loot.json.",
 
   "cmd.joined": "Ти в черзі Колізею! Щоб вийти: /colosseum leave",
   "cmd.not_in": "Ти не в черзі й не в Колізеї.",

@@ -94,6 +94,10 @@
   "reward.status_missing": "NICHT EINGERICHTET (von der Verlosung ausgeschlossen)",
   "reward.rolls": "Ziehungen: Champion {c}, 2. Platz {v}, 3. Platz {t}, Teilnahme {p}",
   "reward.renormalize": "Solange eine Belohnung nicht eingerichtet ist, steigen die Chancen der anderen anteilig.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "nie (keine Platzierung mit Ziehungen)",
+  "reward.warn_no_reward_for": "[Kolosseum] Achtung: {label} hat Ziehungen, aber keine Belohnung kann dafür fallen. Prüfe \"placements\" in colosseum_loot.json.",
 
   "cmd.joined": "Du bist in der Kolosseum-Warteschlange! Mit /colosseum leave kommst du wieder raus.",
   "cmd.not_in": "Du bist weder in der Warteschlange noch im Kolosseum.",

@@ -62,26 +62,63 @@ class RewardService {
     fun naoConfigurados(): List<String> =
         loot.premios.filter { it.peso > 0 && !it.configurado }.map { it.nome }
 
-    /** Avisa os admins online se há prêmios fora do sorteio. */
+    /** Colocações que têm sorteios, mas nenhum prêmio possível (por causa de "placements"). */
+    fun colocacoesSemPremio(): List<Colocacao> =
+        Colocacao.entries.filter { c ->
+            loot.sorteiosDe(c) > 0 && loot.premios.none { it.peso > 0 && it.configurado && it.valePara(c) }
+        }
+
+    /** Avisa os admins online se há prêmios fora do sorteio ou colocações sem prêmio. */
     fun avisarAdmins(server: MinecraftServer) {
+        val avisos = mutableListOf<String>()
         val faltando = naoConfigurados()
-        if (faltando.isEmpty()) return
-        val msg = Text.literal(
-            Msg.t("reward.warn_admin", "n" to faltando.size, "list" to faltando.joinToString())
-        ).formatted(Formatting.RED)
-        server.playerManager.playerList
-            .filter { Permissao.admin(it.commandSource) }
-            .forEach { it.sendMessage(msg, false) }
+        if (faltando.isNotEmpty()) {
+            avisos.add(Msg.t("reward.warn_admin", "n" to faltando.size, "list" to faltando.joinToString()))
+        }
+        colocacoesSemPremio().forEach {
+            avisos.add(Msg.t("reward.warn_no_reward_for", "label" to Msg.t(it.chaveRotulo)))
+        }
+        if (avisos.isEmpty()) return
+        val admins = server.playerManager.playerList.filter { Permissao.admin(it.commandSource) }
+        avisos.forEach { aviso ->
+            val msg = Text.literal(aviso).formatted(Formatting.RED)
+            admins.forEach { it.sendMessage(msg, false) }
+        }
     }
 
     /** Lista de prêmios com a chance de cada um e se está configurado. */
     fun descreverPremios(): List<String> {
-        val total = loot.premios.sumOf { it.peso }.coerceAtLeast(1)
         val linhas = mutableListOf<String>()
-        loot.premios.forEachIndexed { i, p ->
-            val chance = "%.1f".format(p.peso * 100.0 / total)
-            val status = if (p.configurado) Msg.t("reward.status_ok") else Msg.t("reward.status_missing")
-            linhas.add(Msg.t("reward.list_line", "i" to (i + 1), "name" to p.nome, "chance" to chance, "status" to status))
+        val porColocacao = loot.premios.any { it.colocacoesValidas.isNotEmpty() }
+        if (!porColocacao) {
+            // todos os prêmios valem para todas as colocações: uma chance só por prêmio
+            val total = loot.premios.sumOf { it.peso }.coerceAtLeast(1)
+            loot.premios.forEachIndexed { i, p ->
+                val chance = "%.1f".format(p.peso * 100.0 / total)
+                linhas.add(
+                    Msg.t("reward.list_line", "i" to (i + 1), "name" to p.nome, "chance" to chance, "status" to status(p))
+                )
+            }
+        } else {
+            // chance de cada prêmio dentro do sorteio de cada colocação que pode ganhá-lo
+            val totais = Colocacao.entries.associateWith { c ->
+                loot.premios.filter { it.valePara(c) }.sumOf { it.peso }.coerceAtLeast(1)
+            }
+            loot.premios.forEachIndexed { i, p ->
+                val chances = Colocacao.entries
+                    .filter { p.valePara(it) && loot.sorteiosDe(it) > 0 }
+                    .joinToString(", ") { c ->
+                        Msg.t(
+                            "reward.chance_for",
+                            "label" to Msg.t(c.chaveRotulo),
+                            "chance" to "%.1f".format(p.peso * 100.0 / totais.getValue(c))
+                        )
+                    }
+                    .ifEmpty { Msg.t("reward.no_placement") }
+                linhas.add(
+                    Msg.t("reward.list_line_by_place", "i" to (i + 1), "name" to p.nome, "status" to status(p), "chances" to chances)
+                )
+            }
         }
         linhas.add(
             Msg.t(
@@ -95,8 +132,14 @@ class RewardService {
         if (naoConfigurados().isNotEmpty()) {
             linhas.add(Msg.t("reward.renormalize"))
         }
+        colocacoesSemPremio().forEach {
+            linhas.add(Msg.t("reward.warn_no_reward_for", "label" to Msg.t(it.chaveRotulo)))
+        }
         return linhas
     }
+
+    private fun status(p: Premio): String =
+        if (p.configurado) Msg.t("reward.status_ok") else Msg.t("reward.status_missing")
 
     /**
      * Itens que podem sair no prêmio [numero] (1 = primeiro da lista), para o admin conferir.
@@ -109,9 +152,14 @@ class RewardService {
 
     // ---------- sorteio ----------
 
-    /** Sorteia entre os prêmios configurados, respeitando os pesos. */
-    fun sortear(): PremioSorteado? {
-        val candidatos = loot.premios.filter { it.peso > 0 && it.configurado }.toMutableList()
+    /**
+     * Sorteia entre os prêmios configurados, respeitando os pesos.
+     * Com [colocacao], só entram os prêmios que valem para ela (campo "placements").
+     */
+    fun sortear(colocacao: Colocacao? = null): PremioSorteado? {
+        val candidatos = loot.premios
+            .filter { it.peso > 0 && it.configurado && (colocacao == null || it.valePara(colocacao)) }
+            .toMutableList()
         while (candidatos.isNotEmpty()) {
             val total = candidatos.sumOf { it.peso }
             var r = Random.nextInt(total)
@@ -185,16 +233,12 @@ class RewardService {
     /** Entrega os prêmios do pódio. [colocacao]: campeão primeiro, depois 2º, 3º e os demais. */
     fun entregarPodio(server: MinecraftServer, colocacao: List<UUID>, nome: (UUID) -> String) {
         colocacao.forEachIndexed { i, uuid ->
-            val (rotulo, sorteios) = when (i) {
-                0 -> Msg.t("podium.first") to loot.sorteiosCampeao
-                1 -> Msg.t("podium.second") to loot.sorteiosVice
-                2 -> Msg.t("podium.third") to loot.sorteiosTerceiro
-                else -> Msg.t("podium.participation") to loot.sorteiosParticipacao
-            }
-            repeat(sorteios) {
-                val premio = sortear()
+            val lugar = Colocacao.daPosicao(i)
+            val rotulo = Msg.t(lugar.chaveRotulo)
+            repeat(loot.sorteiosDe(lugar)) {
+                val premio = sortear(lugar)
                 if (premio == null) {
-                    ColiseuMod.LOGGER.error("Coliseu: no reward configured to roll!")
+                    ColiseuMod.LOGGER.error("Colosseum: no reward can be rolled for placement '${lugar.id}'!")
                     return@repeat
                 }
                 entregar(server, uuid, nome(uuid), rotulo, premio)

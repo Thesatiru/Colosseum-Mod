@@ -16,7 +16,7 @@ weighted loot pool.
 - **Single-elimination bracket** with byes for odd player counts, forfeits on disconnect or fleeing, and a time limit per fight.
 - **Several arenas at once**: add as many arenas as you want; fights of a round run in parallel.
 - **Safe return**: each player's original position is saved to disk and restored after the event, even after a crash or a disconnect.
-- **Loot pool**: weighted rewards per placement, run as server commands, with chat announcements and delivery on next login for offline winners.
+- **Loot pool**: weighted rewards, optionally limited to some placements (for example the best rewards only for the champion and a consolation prize for 2nd and 3rd), run as server commands, with chat announcements and delivery on next login for offline winners.
 - **Random item rewards** by ID filter or regex (for example "a random TM" without listing every TM).
 - **14 languages built in**: English, Portuguese (Brazil), Spanish, French, German, Italian, Polish, Russian, Ukrainian, Turkish, Chinese (Simplified and Traditional), Japanese and Korean. Add or tweak any language with a JSON file.
 - **Permissions**: LuckPerms-compatible nodes (optional).
@@ -146,11 +146,23 @@ these nodes are used. Without it, operators (level 2) are admins and everyone ca
 }
 ```
 
+Example: the Master Ball only for the champion, and a consolation prize that only 2nd and 3rd place can get:
+
+```json
+{ "name": "Master Ball", "weight": 9, "highlight": true, "placements": ["champion"],
+  "options": [ { "commands": ["give {player} cobblemon:master_ball 1"] } ] },
+{ "name": "Consolation: 10x Ultra Ball", "weight": 1, "placements": ["second", "third"],
+  "options": [ { "commands": ["give {player} cobblemon:ultra_ball 10"] } ] }
+```
+
+`/colosseum admin rewards` shows each reward's chance for every placement, and warns if a placement has rolls but no reward it can win.
+
 - `*Rolls`: how many rolls each placement gets (0 = nothing).
-- `weight`: weight in the draw. If all weights add up to 100, the weight is the percentage.
+- `weight`: weight in the draw. If the weights of the rewards a placement can win add up to 100, the weight is the percentage.
 - `options`: one is picked at random; each runs its `commands` as the console. `{player}` is the winner's name.
 - `randomItem`: picks a random item whose ID contains all `include` texts, contains none of `exclude`, and matches `regex` (optional).
 - `highlight`: `true` shows the announcement in bold gold with stars.
+- `placements` (optional): which placements can win this reward: `champion`, `second`, `third`, `participation`. Without it, every placement can win it. Each placement only rolls among the rewards it can win.
 - `note`: a reminder for yourself; the mod ignores it.
 - A reward with no way to be delivered is left out of the draw and admins are warned (see `/colosseum admin rewards`).
 

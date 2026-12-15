@@ -94,6 +94,10 @@
   "reward.status_missing": "НЕ НАСТРОЕНО (исключено из розыгрыша)",
   "reward.rolls": "Розыгрыши: чемпион {c}, 2-е {v}, 3-е {t}, участие {p}",
   "reward.renormalize": "Пока какая-то награда не настроена, шансы остальных пропорционально растут.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "никогда (нет мест с розыгрышами)",
+  "reward.warn_no_reward_for": "[Колизей] Внимание: у позиции «{label}» есть розыгрыши, но ни одна награда не может выпасть. Проверь \"placements\" в colosseum_loot.json.",
 
   "cmd.joined": "Ты в очереди Колизея! Чтобы выйти: /colosseum leave",
   "cmd.not_in": "Ты не в очереди и не в Колизее.",

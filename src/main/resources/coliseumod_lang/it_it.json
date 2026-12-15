@@ -94,6 +94,10 @@
   "reward.status_missing": "NON CONFIGURATO (escluso dal sorteggio)",
   "reward.rolls": "Estrazioni: campione {c}, 2º {v}, 3º {t}, partecipazione {p}",
   "reward.renormalize": "Finché un premio non è configurato, le probabilità degli altri aumentano in proporzione.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "mai (nessuna posizione con estrazioni)",
+  "reward.warn_no_reward_for": "[Colosseo] Attenzione: {label} ha delle estrazioni, ma nessun premio può uscire. Controlla \"placements\" in colosseum_loot.json.",
 
   "cmd.joined": "Sei entrato in coda per il Colosseo! Usa /colosseum leave per uscire.",
   "cmd.not_in": "Non sei né in coda né nel colosseo.",

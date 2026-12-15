@@ -94,6 +94,10 @@
   "reward.status_missing": "NIESKONFIGUROWANA (wykluczona z losowania)",
   "reward.rolls": "Losowania: mistrz {c}, 2. miejsce {v}, 3. miejsce {t}, udział {p}",
   "reward.renormalize": "Dopóki któraś nagroda nie jest skonfigurowana, szanse pozostałych proporcjonalnie rosną.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "nigdy (brak miejsca z losowaniami)",
+  "reward.warn_no_reward_for": "[Koloseum] Uwaga: {label} ma losowania, ale żadna nagroda nie może wypaść. Sprawdź \"placements\" w colosseum_loot.json.",
 
   "cmd.joined": "Jesteś w kolejce do Koloseum! Wpisz /colosseum leave, żeby wyjść.",
   "cmd.not_in": "Nie jesteś ani w kolejce, ani w Koloseum.",

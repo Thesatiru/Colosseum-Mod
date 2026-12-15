@@ -49,11 +49,57 @@ data class Premio(
     var itemAleatorio: FiltroItem? = null,
     /** Só um lembrete para você; o mod ignora este campo. */
     @field:SerializedName("note", alternate = ["nota"])
-    var nota: String? = null
+    var nota: String? = null,
+    /**
+     * Colocações que podem ganhar este prêmio: "champion", "second", "third", "participation".
+     * Vazio ou ausente = todas (como até a 0.2.0).
+     */
+    @field:SerializedName("placements")
+    var colocacoes: List<String>? = null
 ) {
+    /** Colocações válidas deste prêmio (vazio = todas). */
+    val colocacoesValidas: Set<Colocacao>
+        get() = colocacoes.orEmpty().mapNotNull { Colocacao.deTexto(it) }.toSet()
+
+    /** true se o prêmio pode sair para [colocacao]. */
+    fun valePara(colocacao: Colocacao): Boolean {
+        val validas = colocacoesValidas
+        return validas.isEmpty() || colocacao in validas
+    }
+
     /** Um prêmio só entra no sorteio se souber como ser entregue. */
     val configurado: Boolean
         get() = opcoes.any { it.comandos.isNotEmpty() } || itemAleatorio != null
+}
+
+/** Colocação no pódio, com o nome usado no campo "placements" do colosseum_loot.json. */
+enum class Colocacao(val id: String, val chaveRotulo: String) {
+    CAMPEAO("champion", "podium.first"),
+    SEGUNDO("second", "podium.second"),
+    TERCEIRO("third", "podium.third"),
+    PARTICIPACAO("participation", "podium.participation");
+
+    companion object {
+        private val APELIDOS = mapOf(
+            "first" to CAMPEAO, "1st" to CAMPEAO, "winner" to CAMPEAO,
+            "2nd" to SEGUNDO, "runner_up" to SEGUNDO, "runnerup" to SEGUNDO,
+            "3rd" to TERCEIRO,
+            "participant" to PARTICIPACAO, "others" to PARTICIPACAO
+        )
+
+        fun deTexto(texto: String): Colocacao? {
+            val t = texto.trim().lowercase()
+            return entries.firstOrNull { it.id == t } ?: APELIDOS[t]
+        }
+
+        /** Colocação de quem terminou na posição [indice] (0 = campeão). */
+        fun daPosicao(indice: Int): Colocacao = when (indice) {
+            0 -> CAMPEAO
+            1 -> SEGUNDO
+            2 -> TERCEIRO
+            else -> PARTICIPACAO
+        }
+    }
 }
 
 /** Salvo em config/colosseum_loot.json (antes: coliseu_loot.json, com chaves em português). */
@@ -77,6 +123,21 @@ data class LootConfig(
         sorteiosTerceiro = sorteiosTerceiro.coerceIn(0, 20)
         sorteiosParticipacao = sorteiosParticipacao.coerceIn(0, 20)
         premios.forEach { it.peso = it.peso.coerceAtLeast(0) }
+        premios.forEach { p ->
+            p.colocacoes.orEmpty().filter { Colocacao.deTexto(it) == null }.forEach {
+                ColiseuMod.LOGGER.warn(
+                    "Colosseum: unknown placement '$it' in reward '${p.nome}' (use champion, second, third or participation)."
+                )
+            }
+        }
+    }
+
+    /** Quantos sorteios a [colocacao] ganha. */
+    fun sorteiosDe(colocacao: Colocacao): Int = when (colocacao) {
+        Colocacao.CAMPEAO -> sorteiosCampeao
+        Colocacao.SEGUNDO -> sorteiosVice
+        Colocacao.TERCEIRO -> sorteiosTerceiro
+        Colocacao.PARTICIPACAO -> sorteiosParticipacao
     }
 
     companion object {

@@ -94,6 +94,10 @@
   "reward.status_missing": "SIN CONFIGURAR (excluido del sorteo)",
   "reward.rolls": "Tiradas: campeón {c}, 2.º {v}, 3.º {t}, participación {p}",
   "reward.renormalize": "Mientras haya algún premio sin configurar, las probabilidades de los demás suben proporcionalmente.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "nunca (ningún puesto con tiradas)",
+  "reward.warn_no_reward_for": "[Coliseo] Atención: {label} tiene tiradas, pero ningún premio puede tocarle. Revisa \"placements\" en colosseum_loot.json.",
 
   "cmd.joined": "¡Te has unido a la cola del Coliseo! Usa /colosseum leave para salir.",
   "cmd.not_in": "No estás en la cola ni en el coliseo.",

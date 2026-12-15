@@ -94,6 +94,10 @@
   "reward.status_missing": "AYARLANMADI (çekilişe dahil değil)",
   "reward.rolls": "Çekilişler: şampiyon {c}, 2. sıra {v}, 3. sıra {t}, katılım {p}",
   "reward.renormalize": "Ayarlanmamış ödül olduğu sürece diğer ödüllerin şansı orantılı olarak artar.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} %{chance}",
+  "reward.no_placement": "asla (çekilişi olan sıra yok)",
+  "reward.warn_no_reward_for": "[Kolezyum] Uyarı: {label} için çekiliş var ama hiçbir ödül çıkamaz. colosseum_loot.json içindeki \"placements\" alanını kontrol et.",
 
   "cmd.joined": "Kolezyum sırasına katıldın! Çıkmak için /colosseum leave yaz.",
   "cmd.not_in": "Ne sıradasın ne de Kolezyum'dasın.",

@@ -94,6 +94,10 @@
   "reward.status_missing": "尚未設定（不參與抽獎）",
   "reward.rolls": "抽獎次數：冠軍 {c}，第 2 名 {v}，第 3 名 {t}，參加獎 {p}",
   "reward.renormalize": "只要有獎勵尚未設定，其他獎勵的機率就會按比例提高。",
+  "reward.list_line_by_place": "{i}. {name} [{status}]：{chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "不會掉落（沒有設定抽獎次數的名次）",
+  "reward.warn_no_reward_for": "[鬥技場] 警告：{label} 有抽獎次數，但沒有任何獎勵可以抽到。請檢查 colosseum_loot.json 中的 \"placements\"。",
 
   "cmd.joined": "你已加入鬥技場佇列！使用 /colosseum leave 離開。",
   "cmd.not_in": "你不在佇列或鬥技場中。",

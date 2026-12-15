@@ -94,6 +94,10 @@
   "reward.status_missing": "NON CONFIGURÉE (exclue du tirage)",
   "reward.rolls": "Tirages : champion {c}, 2e {v}, 3e {t}, participation {p}",
   "reward.renormalize": "Tant qu'une récompense n'est pas configurée, les chances des autres augmentent proportionnellement.",
+  "reward.list_line_by_place": "{i}. {name} [{status}] : {chances}",
+  "reward.chance_for": "{label} {chance} %",
+  "reward.no_placement": "jamais (aucune place avec des tirages)",
+  "reward.warn_no_reward_for": "[Colisée] Attention : {label} a des tirages, mais aucune récompense ne peut lui revenir. Vérifie \"placements\" dans colosseum_loot.json.",
 
   "cmd.joined": "Tu as rejoint la file du Colisée ! Utilise /colosseum leave pour partir.",
   "cmd.not_in": "Tu n'es ni dans la file ni dans le colisée.",

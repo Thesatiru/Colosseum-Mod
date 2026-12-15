@@ -94,6 +94,10 @@
   "reward.status_missing": "설정 안 됨 (추첨 제외)",
   "reward.rolls": "추첨 횟수: 챔피언 {c}, 2위 {v}, 3위 {t}, 참가상 {p}",
   "reward.renormalize": "설정되지 않은 보상이 있는 동안에는 다른 보상의 확률이 비례해서 올라갑니다.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "나오지 않음 (추첨 횟수가 있는 순위 없음)",
+  "reward.warn_no_reward_for": "[콜로세움] 주의: {label}에 추첨 횟수가 있지만 나올 수 있는 보상이 없습니다. colosseum_loot.json의 \"placements\"를 확인하세요.",
 
   "cmd.joined": "콜로세움 대기열에 참가했습니다! 나가려면 /colosseum leave 를 사용하세요.",
   "cmd.not_in": "대기열이나 콜로세움에 참가하고 있지 않습니다.",

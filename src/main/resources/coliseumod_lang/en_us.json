@@ -94,6 +94,10 @@
   "reward.status_missing": "NOT CONFIGURED (excluded from the draw)",
   "reward.rolls": "Rolls: champion {c}, 2nd {v}, 3rd {t}, participation {p}",
   "reward.renormalize": "While any reward is unconfigured, the other rewards' chances increase proportionally.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "never (no placement with rolls)",
+  "reward.warn_no_reward_for": "[Colosseum] Warning: {label} has rolls, but no reward can drop for it. Check \"placements\" in colosseum_loot.json.",
 
   "cmd.joined": "You joined the Colosseum queue! Use /colosseum leave to leave.",
   "cmd.not_in": "You are not in the queue or the colosseum.",

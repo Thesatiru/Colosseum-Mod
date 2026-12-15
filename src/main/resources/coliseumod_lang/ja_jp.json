@@ -94,6 +94,10 @@
   "reward.status_missing": "未設定（抽選対象外）",
   "reward.rolls": "抽選回数：チャンピオン {c}、2位 {v}、3位 {t}、参加賞 {p}",
   "reward.renormalize": "未設定の報酬がある間は、他の報酬の確率が比例して上がります。",
+  "reward.list_line_by_place": "{i}. {name} [{status}]：{chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "出ない（抽選回数のある順位がありません）",
+  "reward.warn_no_reward_for": "[コロシアム] 注意：{label} に抽選回数がありますが、出る報酬がありません。colosseum_loot.json の \"placements\" を確認してください。",
 
   "cmd.joined": "コロシアムの待機列に参加しました！抜けるときは /colosseum leave を使ってください。",
   "cmd.not_in": "待機列にもコロシアムにも参加していません。",

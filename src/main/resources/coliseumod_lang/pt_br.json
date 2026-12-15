@@ -94,6 +94,10 @@
   "reward.status_missing": "FALTA CONFIGURAR (fora do sorteio)",
   "reward.rolls": "Sorteios: campeão {c}, 2º {v}, 3º {t}, participação {p}",
   "reward.renormalize": "Enquanto houver prêmio sem configuração, as chances dos outros sobem proporcionalmente.",
+  "reward.list_line_by_place": "{i}. {name} [{status}]: {chances}",
+  "reward.chance_for": "{label} {chance}%",
+  "reward.no_placement": "nunca (nenhuma colocação com sorteios)",
+  "reward.warn_no_reward_for": "[Coliseu] Atenção: {label} tem sorteios, mas nenhum prêmio pode sair para essa colocação. Confira \"placements\" no colosseum_loot.json.",
 
   "cmd.joined": "Você entrou na fila do Coliseu! Use /coliseu sair para sair.",
   "cmd.not_in": "Você não está na fila nem no coliseu.",
